@@ -1,0 +1,62 @@
+@php($locale = app()->getLocale())
+@php($navLinks = [
+    ['name' => __('nav.home'), 'href' => '#'],
+    ['name' => __('nav.about'), 'href' => '#about'],
+    ['name' => __('nav.services'), 'href' => '#services'],
+    ['name' => __('nav.timeline'), 'href' => '#timeline'],
+    ['name' => __('nav.faq'), 'href' => '#faq'],
+])
+@php($otherLocale = $locale === 'ar' ? 'en' : 'ar')
+@php($shortLabel = $locale === 'ar' ? 'EN' : 'عربي')
+
+<header class="absolute top-0 left-0 w-full z-50" x-data="{ open: false }">
+    <nav class="bg-transparent py-6">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+
+            <div class="flex items-center gap-2 font-bold text-2xl tracking-tighter">
+                <span class="text-white text-4xl">PROM</span>
+                <i data-lucide="arrow-up-right" class="text-orange-500 w-8 h-8" style="stroke-width:3"></i>
+            </div>
+
+            <div class="hidden md:flex items-center gap-8">
+                @foreach($navLinks as $link)
+                    <a href="{{ $link['href'] }}" class="text-white/90 hover:text-orange-400 font-semibold transition-colors">{{ $link['name'] }}</a>
+                @endforeach
+            </div>
+
+            <div class="hidden md:flex items-center gap-4">
+                <a href="{{ route('lang.switch', $otherLocale) }}"
+                   class="flex items-center gap-2 text-white hover:text-orange-400 transition-colors font-semibold">
+                    <i data-lucide="globe" class="w-5 h-5"></i>
+                    <span>{{ __('nav.lang') }}</span>
+                </a>
+                <a href="#register" class="bg-white text-slate-900 px-6 py-2.5 rounded-lg font-bold hover:bg-orange-50 transition-colors shadow-lg">
+                    {{ __('nav.register') }}
+                </a>
+            </div>
+
+            <div class="md:hidden flex items-center gap-4">
+                <a href="{{ route('lang.switch', $otherLocale) }}" class="text-white flex items-center gap-1 font-semibold">
+                    <i data-lucide="globe" class="w-5 h-5"></i>
+                    <span class="text-sm">{{ $shortLabel }}</span>
+                </a>
+                <button type="button" class="text-white" @click="open = !open" :aria-expanded="open">
+                    <i data-lucide="menu" class="w-7 h-7" x-show="!open"></i>
+                    <i data-lucide="x" class="w-7 h-7" x-show="open" x-cloak></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="md:hidden bg-white border-t mt-4 p-4 flex-col gap-4 shadow-xl mx-4 rounded-xl"
+             :class="open ? 'flex' : 'hidden'">
+            @foreach($navLinks as $link)
+                <a href="{{ $link['href'] }}" @click="open = false"
+                   class="text-slate-800 font-semibold py-2 border-b border-gray-100">{{ $link['name'] }}</a>
+            @endforeach
+            <a href="#register" @click="open = false"
+               class="bg-orange-500 text-white px-6 py-3 rounded-lg font-bold text-center mt-2">
+                {{ __('nav.register') }}
+            </a>
+        </div>
+    </nav>
+</header>
