@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Jobs\ProcessRegistration;
+use App\Models\Registration;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -40,7 +42,24 @@ class HomeController extends Controller
             'notes' => 'nullable|string|max:4000',
         ]);
 
-        // TODO: persist or notify. For now flash success.
-        return back()->with('registration_success', true)->withInput($data);
+        $registration = Registration::create([
+            'name' => $data['name'],
+            'mobile' => $data['mobile'],
+            'email' => $data['email'],
+            'country' => $data['country'],
+            'company_name' => $data['company_name'] ?? null,
+            'activity' => $data['activity'] ?? null,
+            'services' => implode(',', $data['services'] ?? []),
+            'has_foreign_company' => $data['has_foreign_company'] ?? null,
+            'hq_country' => $data['hq_country'] ?? null,
+            'legal_entity' => $data['legal_entity'] ?? null,
+            'audited_financials' => $data['audited_financials'] ?? null,
+            'notes' => $data['notes'] ?? null,
+        ]);
+
+        ProcessRegistration::dispatch($registration->id);
+
+        return redirect(route('home') . '#register')
+            ->with('registration_success', true);
     }
 }

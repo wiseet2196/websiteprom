@@ -35,4 +35,10 @@ return [
         ],
     ],
 
+    'google_sheets' => [
+        'spreadsheet_id' => env('GOOGLE_SHEETS_SPREADSHEET_ID'),
+        'credentials_path' => env('GOOGLE_SHEETS_CREDENTIALS_PATH', base_path('credentials.json')),
+        'sheet_name' => env('GOOGLE_SHEETS_NAME', 'Registrations'),
+    ],
+
 ];
