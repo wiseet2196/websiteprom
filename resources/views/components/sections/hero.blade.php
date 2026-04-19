@@ -5,9 +5,9 @@
     </div>
 
     <div class="container mx-auto px-4 relative z-10 flex flex-col items-center text-center">
-        <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight mb-6">
-            {{ __('hero.title') }} <br class="hidden md:block">
-            <span class="text-orange-500">{{ __('hero.titleHighlight') }}</span>
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6">
+            <span class="block pb-4 md:pb-6 leading-[1.7]">{{ __('hero.title') }}</span>
+            <span class="block text-orange-500 leading-[1.7]">{{ __('hero.titleHighlight') }}</span>
         </h1>
 
         <p class="text-lg md:text-xl text-gray-300 max-w-3xl mb-10 leading-relaxed">
@@ -28,9 +28,9 @@
                class="bg-orange-600 hover:bg-orange-700 text-white text-lg font-bold py-4 px-10 rounded-xl transition-all shadow-[0_0_20px_rgba(249,115,22,0.5)] text-center">
                 {{ __('hero.ctaPrimary') }}
             </a>
-            <a href="https://wa.me/966500000000"
-               class="bg-transparent border-2 border-white hover:bg-white hover:text-slate-900 text-white text-lg font-bold py-4 px-10 rounded-xl transition-all flex items-center justify-center gap-2">
-                <i data-lucide="message-circle"></i>
+            <a href="https://wa.me/966531806395" target="_blank" rel="noopener"
+               class="bg-transparent border-2 border-white hover:bg-white hover:text-slate-900 text-white text-lg font-bold py-4 px-10 rounded-xl transition-all flex items-center justify-center gap-2 group">
+                <x-whatsapp-icon class="w-6 h-6 text-green-400 group-hover:text-green-600 transition-colors" />
                 {{ __('hero.ctaSecondary') }}
             </a>
         </div>

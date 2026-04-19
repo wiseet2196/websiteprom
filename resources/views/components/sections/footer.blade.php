@@ -9,11 +9,16 @@
                 </div>
                 <p class="text-gray-400 text-sm leading-relaxed mb-6">{{ __('footer.about') }}</p>
                 <div class="flex gap-4">
-                    @foreach(['linkedin', 'instagram', 'message-circle'] as $social)
-                        <a href="#" class="bg-white/10 p-2 rounded-full hover:bg-orange-500 transition-colors">
-                            <i data-lucide="{{ $social }}" class="w-5 h-5"></i>
-                        </a>
-                    @endforeach
+                    <a href="#" aria-label="LinkedIn" class="bg-white/10 p-2 rounded-full hover:bg-orange-500 transition-colors">
+                        <i data-lucide="linkedin" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" aria-label="Instagram" class="bg-white/10 p-2 rounded-full hover:bg-orange-500 transition-colors">
+                        <i data-lucide="instagram" class="w-5 h-5"></i>
+                    </a>
+                    <a href="https://wa.me/966531806395" target="_blank" rel="noopener" aria-label="WhatsApp"
+                       class="bg-white/10 p-2 rounded-full text-green-400 hover:bg-green-500 hover:text-white transition-colors">
+                        <x-whatsapp-icon class="w-5 h-5" />
+                    </a>
                 </div>
             </div>
 
@@ -49,11 +54,11 @@
                 <ul class="space-y-4 text-gray-400">
                     <li class="flex gap-3">
                         <span class="text-orange-500 font-bold">{{ __('footer.phone') }}</span>
-                        <span dir="ltr">+966 5X XXX XXXX</span>
+                        <a href="tel:+966531806395" dir="ltr" class="hover:text-orange-400 transition-colors">+966 53 180 6395</a>
                     </li>
                     <li class="flex gap-3">
                         <span class="text-orange-500 font-bold">{{ __('footer.email') }}</span>
-                        <span>info@prom.sa</span>
+                        <a href="mailto:info@prom.sa" class="hover:text-orange-400 transition-colors">info@prom.sa</a>
                     </li>
                     <li class="flex gap-3">
                         <span class="text-orange-500 font-bold">{{ __('footer.address') }}</span>

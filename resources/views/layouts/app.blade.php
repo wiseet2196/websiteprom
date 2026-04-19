@@ -33,7 +33,16 @@
     </div>
 
     <script>
-        document.addEventListener('DOMContentLoaded', () => window.lucide && window.lucide.createIcons());
+        document.addEventListener('DOMContentLoaded', () => {
+            window.lucide && window.lucide.createIcons();
+
+            @if(session('registration_success'))
+                const target = document.getElementById('register');
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            @endif
+        });
         document.addEventListener('alpine:initialized', () => window.lucide && window.lucide.createIcons());
     </script>
 </body>
