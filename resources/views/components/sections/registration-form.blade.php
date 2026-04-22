@@ -1,19 +1,9 @@
 @php($activities = ['tech', 'trade', 'contracting', 'consulting', 'logistics', 'other'])
 @php($serviceTypes = ['est', 'pr', 'hr', 'other'])
-@php($success = session('registration_success'))
 
-<section id="register" class="py-20 @if($success) bg-slate-100 @else bg-gradient-to-br from-slate-900 to-slate-800 text-white @endif relative">
+<section id="register" class="py-20 bg-gradient-to-br from-slate-900 to-slate-800 text-white relative">
     <div class="container mx-auto px-4 max-w-4xl relative z-10">
 
-        @if($success)
-            <div class="bg-white rounded-3xl p-12 shadow-xl text-center">
-                <div class="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6">
-                    <i data-lucide="check-circle" class="w-12 h-12"></i>
-                </div>
-                <h3 class="text-3xl font-bold text-slate-900 mb-4">{{ __('form.success.title') }}</h3>
-                <p class="text-gray-600 text-lg">{{ __('form.success.desc') }}</p>
-            </div>
-        @else
             <div class="text-center mb-10">
                 <h2 class="text-3xl md:text-4xl font-bold mb-4">{{ __('form.title') }}</h2>
                 <p class="text-gray-300 max-w-2xl mx-auto">{{ __('form.desc') }}</p>
@@ -151,6 +141,5 @@
                     <p class="text-gray-500 text-sm mt-4">{{ __('form.footer') }}</p>
                 </div>
             </form>
-        @endif
     </div>
 </section>

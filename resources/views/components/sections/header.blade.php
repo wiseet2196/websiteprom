@@ -1,10 +1,12 @@
 @php($locale = app()->getLocale())
+@php($onHome = request()->routeIs('home'))
+@php($anchor = fn ($frag) => $onHome ? "#{$frag}" : route('home')."#{$frag}")
 @php($navLinks = [
-    ['name' => __('nav.home'), 'href' => '#'],
-    ['name' => __('nav.about'), 'href' => '#about'],
-    ['name' => __('nav.services'), 'href' => '#services'],
-    ['name' => __('nav.timeline'), 'href' => '#timeline'],
-    ['name' => __('nav.faq'), 'href' => '#faq'],
+    ['name' => __('nav.home'), 'href' => route('home')],
+    ['name' => __('nav.about'), 'href' => $anchor('about')],
+    ['name' => __('nav.services'), 'href' => $anchor('services')],
+    ['name' => __('nav.timeline'), 'href' => $anchor('timeline')],
+    ['name' => __('nav.faq'), 'href' => $anchor('faq')],
 ])
 @php($otherLocale = $locale === 'ar' ? 'en' : 'ar')
 @php($shortLabel = $locale === 'ar' ? 'EN' : 'عربي')
@@ -30,7 +32,7 @@
                     <i data-lucide="globe" class="w-5 h-5"></i>
                     <span>{{ __('nav.lang') }}</span>
                 </a>
-                <a href="#register" class="bg-white text-slate-900 px-5 py-2.5 rounded-lg font-bold hover:bg-orange-50 transition-colors shadow-lg whitespace-nowrap">
+                <a href="{{ $anchor('register') }}" class="bg-white text-slate-900 px-5 py-2.5 rounded-lg font-bold hover:bg-orange-50 transition-colors shadow-lg whitespace-nowrap">
                     {{ __('nav.register') }}
                 </a>
             </div>
@@ -53,7 +55,7 @@
                 <a href="{{ $link['href'] }}" @click="open = false"
                    class="text-slate-800 font-semibold py-2 border-b border-gray-100">{{ $link['name'] }}</a>
             @endforeach
-            <a href="#register" @click="open = false"
+            <a href="{{ $anchor('register') }}" @click="open = false"
                class="bg-orange-500 text-white px-6 py-3 rounded-lg font-bold text-center mt-2">
                 {{ __('nav.register') }}
             </a>
