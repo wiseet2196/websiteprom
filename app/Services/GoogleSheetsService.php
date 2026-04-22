@@ -14,10 +14,10 @@ use Illuminate\Support\Facades\Log;
 class GoogleSheetsService
 {
     private const HEADERS = [
-        'submitted_at', 'name', 'mobile', 'email', 'country',
-        'company_name', 'activity', 'services',
-        'has_foreign_company', 'hq_country', 'legal_entity', 'audited_financials',
-        'notes',
+        'تاريخ التسجيل', 'الاسم', 'رقم الجوال', 'البريد الإلكتروني',
+        'بلد الإقامة', 'اسم الشركة', 'النشاط', 'الخدمات المطلوبة',
+        'يوجد شركة خارج السعودية؟', 'بلد المقر الرئيسي', 'الشكل القانوني',
+        'قوائم مالية مدققة؟', 'ملاحظات',
     ];
 
     private const MAX_ATTEMPTS = 3;
@@ -38,11 +38,9 @@ class GoogleSheetsService
             return false;
         }
 
-        $row = array_map(
-            fn (string $key) => (string) ($data[$key] ?? ''),
-            self::HEADERS
-        );
-        $context = ['email' => $data['email'] ?? null, 'name' => $data['name'] ?? null];
+        $row = array_map(fn ($v) => (string) $v, array_values($data));
+        $row = array_pad(array_slice($row, 0, count(self::HEADERS)), count(self::HEADERS), '');
+        $context = ['email' => $data[3] ?? null, 'name' => $data[1] ?? null];
 
         for ($attempt = 1; $attempt <= self::MAX_ATTEMPTS; $attempt++) {
             if ($attempt > 1) {

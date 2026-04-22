@@ -15,6 +15,11 @@ class HomeController extends Controller
         return view('home');
     }
 
+    public function thanks(): View
+    {
+        return view('thanks');
+    }
+
     public function switchLanguage(string $locale): RedirectResponse
     {
         if (in_array($locale, ['ar', 'en'], true)) {
@@ -59,7 +64,6 @@ class HomeController extends Controller
 
         ProcessRegistration::dispatch($registration->id);
 
-        return redirect(route('home') . '#register')
-            ->with('registration_success', true);
+        return redirect()->route('registration.thanks');
     }
 }

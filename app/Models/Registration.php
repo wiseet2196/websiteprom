@@ -35,22 +35,54 @@ class Registration extends Model
         ])->save();
     }
 
+    private const ACTIVITY_AR = [
+        'tech' => 'تقنية معلومات',
+        'trade' => 'تجارة وتجزئة',
+        'contracting' => 'مقاولات',
+        'consulting' => 'استشارات',
+        'logistics' => 'لوجستيات',
+        'other' => 'أخرى',
+    ];
+
+    private const SERVICES_AR = [
+        'est' => 'تأسيس شركة',
+        'pr' => 'علاقات عامة',
+        'hr' => 'موارد بشرية',
+        'other' => 'أخرى',
+    ];
+
+    private const YES_NO_AR = ['yes' => 'نعم', 'no' => 'لا'];
+
     public function toSheetRow(): array
     {
         return [
-            'submitted_at' => $this->created_at?->toDateTimeString() ?? '',
-            'name' => (string) $this->name,
-            'mobile' => (string) $this->mobile,
-            'email' => (string) $this->email,
-            'country' => (string) $this->country,
-            'company_name' => (string) $this->company_name,
-            'activity' => (string) $this->activity,
-            'services' => (string) $this->services,
-            'has_foreign_company' => (string) $this->has_foreign_company,
-            'hq_country' => (string) $this->hq_country,
-            'legal_entity' => (string) $this->legal_entity,
-            'audited_financials' => (string) $this->audited_financials,
-            'notes' => (string) $this->notes,
+            $this->created_at?->toDateTimeString() ?? '',
+            (string) $this->name,
+            (string) $this->mobile,
+            (string) $this->email,
+            (string) $this->country,
+            (string) $this->company_name,
+            self::ACTIVITY_AR[$this->activity] ?? (string) $this->activity,
+            $this->translateServices((string) $this->services),
+            self::YES_NO_AR[$this->has_foreign_company] ?? (string) $this->has_foreign_company,
+            (string) $this->hq_country,
+            (string) $this->legal_entity,
+            self::YES_NO_AR[$this->audited_financials] ?? (string) $this->audited_financials,
+            (string) $this->notes,
         ];
+    }
+
+    private function translateServices(string $csv): string
+    {
+        if ($csv === '') {
+            return '';
+        }
+
+        $parts = array_map(
+            fn (string $code) => self::SERVICES_AR[$code] ?? $code,
+            array_filter(array_map('trim', explode(',', $csv)))
+        );
+
+        return implode('، ', $parts);
     }
 }
